@@ -1,0 +1,44 @@
+{
+  "commit": "51801e7",
+  "sha256": "ab11f3bb4b39485a1a09c846e8322806fcf7e48943609d84b242328fec5b4d7d",
+  "n": 24,
+  "summary": {
+    "n": 24,
+    "static_ok": 0.9166666666666666,
+    "callable": 0.3333333333333333,
+    "matches_torch": 0.16666666666666666,
+    "consistency": 0.08333333333333333,
+    "statuses": {
+      "unconfirmed_error": 7,
+      "call_error": 6,
+      "called_no_reference": 4,
+      "exec_ok": 4,
+      "not_run": 2,
+      "no_valid_inputs": 1
+    }
+  },
+  "matched_ids": [
+    "openseek-8-215a58cbaf6d4e96a69284d61aeeaf3c",
+    "openseek-8-b41b0e3a84e4430887282bc3faed8b81",
+    "openseek-8-ddceed268b2546188db6e761c68b9522",
+    "openseek-8-3a629a95117a4ca18edda2c3bc560fc0"
+  ],
+  "targets": {
+    "openseek-8-bfb26a8289784475a2c5132dd723f6b3": {
+      "wrapper": "argmax",
+      "static_ok": true,
+      "problems": [],
+      "exec_status": "call_error",
+      "detail": "calling with tensor shapes [(32, 64)], {'dim': -1} raised NameError: name 'math' is not defined",
+      "inputs": "tensor shapes [(32, 64)], {'dim': -1}"
+    },
+    "openseek-8-eed93a70ff1546d8aa68ef247bc922bd": {
+      "wrapper": "max",
+      "static_ok": true,
+      "problems": [],
+      "exec_status": "call_error",
+      "detail": "calling with tensor shapes [(32, 64)], {'dim': -1} raised TypeError: dynamic_func() missing 2 required positional arguments: 'BLOCK_M' and 'BLOCK_N'",
+      "inputs": "tensor shapes [(32, 64)], {'dim': -1}"
+    }
+  }
+}

@@ -1,5 +1,19 @@
 # Learning Guide: how Cairn works, and how to think when you build things like it
 
+## December 1 · Repairing the two indexed reductions
+
+Counting improved from 41/60 to 45/60 and trivia from 10/60 to 24/60 on the same development questions. The same-GPU task 8 comparison kept four numerical matches while callable predictions rose from six to eight. The local consistency score fell from 0.1111 to 0.0833. The next experiment starts from the exact 24 revised predictions in that run.
+
+**Read beyond the first exception.** The saved `argmax` referenced `math.prod` without importing `math`, loaded only eight positions of the reduction dimension, and reused its input mask for a smaller output. The saved `max` omitted two required launch constants and later tried to construct a result using an unimported `namedtuple`. Fixing the missing names alone would leave wrong answers on some shapes.
+
+**How the repair works.** Qwen3-4B gets each failing wrapper, its recorded T4 exception, and the competition demonstrations. The verifier checks the normal numerical trials and additional cases covering non-last dimensions, strided input, first ties, NaNs, integers, scalar inputs, empty batches, and reductions that span tiles. For `argmax` it also checks flattening. For `max` it checks named values/indices and that `out=` receives the result.
+
+If Qwen's repair fails verification, the code looks for a generated wrapper that launches a Triton kernel containing `tl.max(..., return_indices=True)`. For these two supported signatures it can emit a project-supplied Triton implementation of that operation. Each program reduces one output slice in bounded tiles, carries the winning value and index across tiles, and keeps the earliest winner on ties, including the first NaN. The wrapper binds the tile size explicitly. The run records whether the accepted source came from Qwen or from this deterministic repair.
+
+**Measure the submitted code.** Only `argmax` and `max` can change. The comparison checks the source strings for the other 22 IDs and replays both complete sets after the model server releases the GPUs. It prints the old and new callable counts, numerical matches, consistency, gained and lost operators, and whether the historical `sqrt`, `sub`, `add` and `relu` matches survived. A changed target that fails its independent replay reverts to its December source. Kaggle writes the three reports, per-target decisions and the evaluated 24 predictions under `/kaggle/working/cairn-task8-repair`. The competition submission still requires the full test splits.
+
+**Local evidence.** In the CPU Triton interpreter, the paired replay rose from 4/24 to 6/24 numerical matches and from 8/24 to 10/24 callable. Consistency rose from 0.0833 to 0.1500. Both gains came from the deterministic repair applied to the December Qwen kernels. The additional checks passed on nine `argmax` cases and seven `max` cases. The Triton compiler produced T4 machine code for the float32 and int64 kernels in index-only and value-plus-index modes. Kaggle measures the fresh Qwen proposals and actual T4 execution. [Archived baseline and local replay record](results/dec01-task8/)
+
 ## November 27 · Checking the hardware of a saved Kaggle version
 
 The comparison at `f7ae571` stopped at the shell command `nvidia-smi` with exit 127. Qwen had not loaded and the version produced no accuracy measurement. That error establishes only that the shell could not find the utility. To distinguish missing tools from missing hardware, initialize the CUDA driver in the actual saved job, enumerate the devices and print their model names before installing packages. Once the inference dependencies are installed, allocate and read a small tensor on each device before downloading the model. A CPU-only saved job requires a new version with a GPU allocation. The nine-question trivia overlap and the full paired baselines remain valid across this hardware-check change.

@@ -1,0 +1,46 @@
+{
+  "execution": "CPU Triton interpreter; deterministic fallback from the archived Qwen output",
+  "versions_python_torch_triton": "3.10.11 2.9.1+cpu 3.5.1",
+  "t4_cross_compile": {
+    "sm": 75,
+    "dtypes": [
+      "fp32",
+      "i64"
+    ],
+    "outputs": [
+      "indices",
+      "values and indices"
+    ]
+  },
+  "additional_contract_cases": {
+    "argmax": 9,
+    "max": 7
+  },
+  "paired_replay": {
+    "n": 24,
+    "baseline": {
+      "callable": 8,
+      "matches": 4,
+      "consistency": 0.08333333333333333
+    },
+    "verified": {
+      "callable": 10,
+      "matches": 6,
+      "consistency": 0.15
+    },
+    "gained": [
+      "argmax",
+      "max"
+    ],
+    "lost": [],
+    "historical_matches_retained": [
+      "add",
+      "relu",
+      "sqrt",
+      "sub"
+    ],
+    "historical_matches_missing": [],
+    "reverted": [],
+    "target_met": true
+  }
+}

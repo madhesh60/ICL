@@ -52,6 +52,8 @@ except Exception as err:
     finish("unavailable", f"{type(err).__name__}: {err}")
 
 torch.manual_seed(0)
+if not job.get("interpret") and not torch.cuda.is_available():
+    finish("unavailable", "CUDA execution requested but the child has no CUDA device")
 DEVICE = "cuda" if (torch.cuda.is_available() and not job.get("interpret")) else "cpu"
 
 try:
@@ -191,6 +193,48 @@ def compare(got, expected):
 
 
 reference = find_reference(job["full_name"])
+if job.get("check_reduction_edges"):
+    operation = job["full_name"]
+    if operation not in {"max", "argmax"}:
+        finish("unavailable", "reduction contract applies only to indexed maximum reductions")
+    wide = torch.full((3, 1031), -4.0, device=DEVICE)
+    wide[0, 1028] = 9
+    wide[1, 3] = wide[1, 1027] = 5
+    wide[2, 11] = wide[2, 1030] = float("nan")
+    cases = [
+        (wide, -1, False),
+        (wide.T, 0, True),
+        (torch.arange(105, device=DEVICE).reshape(3, 5, 7).transpose(0, 2), 1, True),
+        (torch.full((3, 17), -float("inf"), device=DEVICE), 1, False),
+        (torch.full((2, 19), torch.iinfo(torch.int64).min, device=DEVICE), 1, False),
+        (torch.tensor(-2.0, device=DEVICE), 0, True),
+        (torch.empty((0, 13), device=DEVICE), 1, False),
+    ]
+    if operation == "argmax":
+        cases.extend([(wide[:, :7].T, None, False), (wide[:2].T, None, True)])
+    for x, dim, keep in cases:
+        label = f"{operation}(shape={list(x.shape)}, dim={dim}, keepdim={keep})"
+        try:
+            want = reference(x, dim, keep)
+            got = wrapper(x, dim, keep)
+            if operation == "max" and not (hasattr(got, "values") and hasattr(got, "indices")):
+                finish("wrong_result", f"{label}: missing named fields")
+            if len(as_list(got)) != len(as_list(want)):
+                finish("wrong_result", f"{label}: output count")
+            for actual, expected_output in zip(as_list(got), as_list(want), strict=True):
+                torch.testing.assert_close(actual, expected_output, rtol=0, atol=0, equal_nan=True)
+            if operation == "max":
+                buffers = tuple(torch.empty_like(v) for v in want)
+                result = wrapper(x, dim, keep, out=buffers)
+                for actual, buf, expected_output in zip(result, buffers, want, strict=True):
+                    if actual is not buf:
+                        finish("wrong_result", f"{label}: did not return supplied out tensors")
+                    torch.testing.assert_close(buf, expected_output, rtol=0, atol=0, equal_nan=True)
+        except AssertionError as err:
+            finish("wrong_result", f"{label}: {err}")
+        except Exception as err:
+            finish("call_error", f"{label}: {type(err).__name__}: {err}")
+    finish("exec_ok", f"matched PyTorch on {len(cases)} reduction cases")
 tried = 0
 matched = 0
 last_error = ""

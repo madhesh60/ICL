@@ -64,6 +64,7 @@ def execute_kernel(
     python_exe: str | None = None,
     interpret: bool | None = None,
     timeout_s: float = 180.0,
+    check_reduction_edges: bool = False,
 ) -> ExecReport:
     """Run the wrapper on guessed inputs and compare with PyTorch when possible.
 
@@ -80,6 +81,7 @@ def execute_kernel(
         "full_name": signature.full_name,
         "params": [asdict(p) for p in signature.params],
         "interpret": interpret,
+        "check_reduction_edges": check_reduction_edges,
     }
     try:
         # Triton reads @jit function source during import and again during compilation.

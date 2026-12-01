@@ -7,9 +7,10 @@ export PYTHONUNBUFFERED=1
 mode=${1:-compare}
 case "$mode" in
   compare) OUT=/kaggle/working/cairn-e004 ;;
+  task8-repair) OUT=/kaggle/working/cairn-task8-repair ;;
   finals) exec python -u scripts/kaggle_finals.py ;;
   finals-worker) OUT=/kaggle/working/cairn-finals ;;
-  *) echo "Usage: bash scripts/kaggle_e004.sh [compare|finals]" >&2; exit 2 ;;
+  *) echo "Usage: bash scripts/kaggle_e004.sh [compare|finals|task8-repair]" >&2; exit 2 ;;
 esac
 mkdir -p "$OUT"
 exec > >(tee -a "$OUT/run.log") 2>&1
@@ -70,7 +71,7 @@ export PYTHONPATH="$ROOT:$FRAMEWORK"
 python -m pip install --disable-pip-version-check --no-cache-dir -q \
   'vllm==0.12.0' 'transformers==4.57.3' 'omegaconf==2.3.0' tiktoken aiohttp tqdm pyyaml requests
 python -m pip freeze > "$OUT/environment.txt"
-python scripts/compare_e003.py
+if [[ "$mode" != task8-repair ]]; then python scripts/compare_e003.py; fi
 if [[ "$mode" == finals-worker ]]; then
   python scripts/kaggle_finals.py plan > "$OUT/remaining.tsv"
   if [[ ! -s "$OUT/remaining.tsv" ]]; then
@@ -154,6 +155,11 @@ if [[ "$ready" != 1 ]]; then
 fi
 
 cli=(python -m cairn.cli --config configs/default.yaml -v)
+if [[ "$mode" == task8-repair ]]; then
+  python scripts/task8_repair.py generate "$OUT"
+  stop_server
+  exec python scripts/task8_repair.py verify "$OUT"
+fi
 "${cli[@]}" doctor
 if [[ "$mode" == finals-worker ]]; then
   while read -r task split; do

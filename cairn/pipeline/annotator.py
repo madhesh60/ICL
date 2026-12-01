@@ -47,6 +47,7 @@ from cairn.decoding.vote import VoteResult, majority_vote
 from cairn.llm.base import BadRequestError, GenRequest, LLMBackend
 from cairn.pipeline.memory import AnnotationMemory
 from cairn.tasks.base import TaskSpec
+from cairn.tasks.indexed_reduce import repaired_indexed_reduction
 from cairn.tasks.kernel import WrapperSignature, parse_wrapper_signature, static_check
 from cairn.tasks.kernel_exec import ExecReport, execute_kernel
 from cairn.types import Prediction, Query
@@ -486,7 +487,9 @@ class Annotator:
 
     # -------------------------------------------------------------------- code
 
-    def _judge(self, code: str, signature: WrapperSignature | None) -> _Candidate:
+    def _judge(
+        self, code: str, signature: WrapperSignature | None, *, verify_indexed: bool = False
+    ) -> _Candidate:
         static = static_check(code, signature)
         feedback = list(static.problems)
         if not static.ok:
@@ -494,6 +497,12 @@ class Annotator:
         report: ExecReport | None = None
         if self.config.codegen_execute and signature is not None:
             report = execute_kernel(code, signature)
+            if (
+                verify_indexed
+                and report.status == "exec_ok"
+                and signature.full_name in {"max", "argmax"}
+            ):
+                report = execute_kernel(code, signature, check_reduction_edges=True)
         if report is None or report.status in {
             "unavailable",
             "no_valid_inputs",
@@ -514,7 +523,13 @@ class Annotator:
             return _Candidate(code, 2, static.score, [hint], report.status)
         return _Candidate(code, 1, static.score, [*feedback, hint], report.status)
 
-    def _codegen(self, query: Query, session: tuple) -> Prediction:
+    def repair_kernel(self, query: Query, previous_code: str, failure: str) -> Prediction:
+        """Open the first repair turn with the actual failed submission and its diagnostic."""
+        return self._codegen(query, (), previous_code=previous_code, failure=failure)
+
+    def _codegen(
+        self, query: Query, session: tuple, *, previous_code: str = "", failure: str = ""
+    ) -> Prediction:
         cfg = self.config
         signature = parse_wrapper_signature(query.input)
         pin = ""
@@ -530,6 +545,17 @@ class Annotator:
         best: _Candidate | None = None
         seen_code: set[str] = set()
         extra: tuple[tuple[str, str], ...] = ()
+        if previous_code:
+            extra = (
+                ("assistant", f"```python\n{previous_code}\n```"),
+                (
+                    "user",
+                    f"GPU execution failed: {failure}\nRepair the entire module. Bind all "
+                    "launch arguments, cover the full reduction axis, preserve first ties, "
+                    "and check output shape, dtype and the specified optional arguments.",
+                ),
+            )
+        method = "qwen"
         rounds_used = 0
         for round_index in range(max(1, cfg.codegen_rounds)):
             rounds_used = round_index + 1
@@ -543,20 +569,35 @@ class Annotator:
                 n=cfg.codegen_candidates,
                 seed=cfg.seed + round_index,
                 thinking=False,
-                tag="codegen" if round_index == 0 else "codegen_repair",
+                tag="codegen" if round_index == 0 and not previous_code else "codegen_repair",
             )
             for reply in self.backend.generate(request).texts:
                 code = extract_code(reply)
                 if not code or code in seen_code:
                     continue
                 seen_code.add(code)
-                candidate = self._judge(code, signature)
+                candidate = self._judge(code, signature, verify_indexed=bool(previous_code))
                 if best is None or (candidate.tier, candidate.static_ok, candidate.static_score) > (
                     best.tier,
                     best.static_ok,
                     best.static_score,
                 ):
                     best = candidate
+            if (
+                previous_code
+                and signature
+                and cfg.codegen_execute
+                and (best is None or best.tier < 4)
+            ):
+                for source in (previous_code, best.code if best else ""):
+                    lowered = repaired_indexed_reduction(source, signature) if source else None
+                    if lowered and lowered not in seen_code:
+                        seen_code.add(lowered)
+                        candidate = self._judge(lowered, signature, verify_indexed=True)
+                        if candidate.tier == 4:
+                            best = candidate
+                            method = "indexed_reduction_lowering"
+                            break
             if best is not None and (best.tier >= 3 or not best.feedback):
                 break  # proven to run, or nothing left that we could ask the model to fix
             if best is None:
@@ -582,6 +623,8 @@ class Annotator:
             exec_status=best.exec_status,
             open_issues=best.feedback,
         )
+        if previous_code:
+            meta["repair_method"] = method
         if cfg.abstain_on_proven_wrong and best.exec_status == "wrong_result":
             # Proven wrong after every repair round.  Handing it in would raise S_call
             # without raising S_exec, which lowers the score; a loud stub does neither.
