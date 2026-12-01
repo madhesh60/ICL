@@ -8,9 +8,10 @@ mode=${1:-compare}
 case "$mode" in
   compare) OUT=/kaggle/working/cairn-e004 ;;
   task8-repair) OUT=/kaggle/working/cairn-task8-repair ;;
+  task7-select) OUT=/kaggle/working/cairn-task7 ;;
   finals) exec python -u scripts/kaggle_finals.py ;;
   finals-worker) OUT=/kaggle/working/cairn-finals ;;
-  *) echo "Usage: bash scripts/kaggle_e004.sh [compare|finals|task8-repair]" >&2; exit 2 ;;
+  *) echo "Usage: bash scripts/kaggle_e004.sh [compare|finals|task8-repair|task7-select]" >&2; exit 2 ;;
 esac
 mkdir -p "$OUT"
 exec > >(tee -a "$OUT/run.log") 2>&1
@@ -71,7 +72,13 @@ export PYTHONPATH="$ROOT:$FRAMEWORK"
 python -m pip install --disable-pip-version-check --no-cache-dir -q \
   'vllm==0.12.0' 'transformers==4.57.3' 'omegaconf==2.3.0' tiktoken aiohttp tqdm pyyaml requests
 python -m pip freeze > "$OUT/environment.txt"
-if [[ "$mode" != task8-repair ]]; then python scripts/compare_e003.py; fi
+if [[ "$mode" == task7-select ]]; then
+  # An empty attempt directory gives every timing a cold response cache and empty journal.
+  attempt=$(mktemp -d "$OUT/attempt.XXXXXX")
+  python -m scripts.task7_compare prepare "$attempt"
+elif [[ "$mode" != task8-repair ]]; then
+  python scripts/compare_e003.py
+fi
 if [[ "$mode" == finals-worker ]]; then
   python scripts/kaggle_finals.py plan > "$OUT/remaining.tsv"
   if [[ ! -s "$OUT/remaining.tsv" ]]; then
@@ -155,6 +162,13 @@ if [[ "$ready" != 1 ]]; then
 fi
 
 cli=(python -m cairn.cli --config configs/default.yaml -v)
+if [[ "$mode" == task7-select ]]; then
+  python -m cairn.cli --config "$attempt/task7.yaml" -v run --task 7 --split dev --limit 60 --run-dir "$attempt"
+  stop_server
+  python -m scripts.task7_compare compare "$attempt"
+  cp "$attempt/comparison.json" "$OUT/comparison.json"
+  exit 0
+fi
 if [[ "$mode" == task8-repair ]]; then
   python scripts/task8_repair.py generate "$OUT"
   stop_server

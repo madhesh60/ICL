@@ -43,6 +43,7 @@ from cairn.decoding.conformal import SplitConformal
 from cairn.decoding.constraints import Regex, satisfies
 from cairn.decoding.parse import extract_code
 from cairn.decoding.score import distinct_starts, score_options
+from cairn.decoding.trivia import select_trivia
 from cairn.decoding.vote import VoteResult, majority_vote
 from cairn.llm.base import BadRequestError, GenRequest, LLMBackend
 from cairn.pipeline.memory import AnnotationMemory
@@ -93,6 +94,7 @@ class StrategyConfig:
     use_decompose: bool = True
     use_word_mask: bool = False
     use_clue_expansion: bool = False
+    use_trivia_selection: bool = False
     decompose_samples: int = 5
     decompose_temperature: float = 0.6
     # Run the whole cheap rung (direct answer AND the quick samples) but never think.  Used
@@ -458,6 +460,16 @@ class Annotator:
                 )
             thought = self._think_vote(prompt)
             meta.update(valid_think_votes=thought.valid, requested_think_votes=cfg.vote_n)
+            if cfg.use_trivia_selection and self.spec.task_id == 7:
+                answer, audit = select_trivia(
+                    self.backend, prompt, thought, self._clean, cfg.seed, self.spec.max_answer_tokens
+                )
+                meta.update(audit)
+                if answer is not None:
+                    support = (thought.counts.get(answer, 0) + audit["proposals"].count(answer)) / (
+                        cfg.vote_n + 2
+                    )
+                    return Prediction(query.id, answer, support, "trivia_select", meta)
             # One count per reply, with the direct answers first so that they win ties.
             for answer, count in thought.counts.items():
                 replies.extend([answer] * int(count))

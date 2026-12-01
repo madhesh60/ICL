@@ -1,5 +1,17 @@
 # Learning Guide: how Cairn works, and how to think when you build things like it
 
+## Task 7 experiment · Proposing and selecting trivia answers
+
+The December Qwen3-4B run answered 24 of 60 development clues correctly. Its saved candidates included the exact answer on 29 clues. Even a perfect selector restricted to those candidates could only recover five misses. This motivated changing both the proposed answers and how Qwen chooses among them.
+
+The trial keeps the original clue, the official demonstrations, the four retrieval clusters and the expanded search terms. Qwen generates three reasoned samples. Two additional short prompts independently approach the clue through its identifying facts and its wording or wordplay. The shortlist preserves spelling and article variants because the scorer compares the final strings exactly.
+
+Qwen sees the shortlist in forward and reverse order. Both selections must return the same candidate to override the vote. Disagreement falls back to the plurality across valid samples and proposals. This checks sensitivity to list order. Two agreeing selections can still be wrong. For example, a rise in candidate coverage with flat final accuracy would point to the selector as the next place to investigate.
+
+The task-only launcher starts with an empty response cache and journal. The scorer joins predictions to the same 60 official development IDs, checks the historical 24 matches, and reports gains and losses separately. It also records the correct answer's presence in the candidate pool and compares elapsed task time against **7,064.7 seconds**. The earlier timer includes an 80-clue policy probe. The challenger fixes its policy before inference and skips that probe, so a shorter run includes the saved setup work. Both timers exclude installation and model startup. Archived answers are read only for comparison and never enter the prompts.
+
+This is a development experiment. Record the Kaggle result before deciding whether to use this configuration on the reserved holdout or for finals.
+
 ## December 1 · Repairing the two indexed reductions
 
 Counting improved from 41/60 to 45/60 and trivia from 10/60 to 24/60 on the same development questions. The same-GPU task 8 comparison kept four numerical matches while callable predictions rose from six to eight. The local consistency score fell from 0.1111 to 0.0833. The next experiment starts from the exact 24 revised predictions in that run.

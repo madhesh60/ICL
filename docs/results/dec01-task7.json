@@ -1,0 +1,308 @@
+{
+  "model": "Qwen3-4B",
+  "commit": "51801e7",
+  "seconds": 7064.7,
+  "n": 60,
+  "correct": 24,
+  "answers": {
+    "openseek-7-40321310a4f74e7385ba79006aefe5d4": "edward the confessor",
+    "openseek-7-0d5a66c91f4f4f5bbfddeac53fc45c47": "llama",
+    "openseek-7-f25862c77dbe4b418ec24e70805969c1": "halleck",
+    "openseek-7-b77714c5d3a94a7a95ce011379eda631": "fray",
+    "openseek-7-7db850f1009d4863a015e8818aaa8fa1": "shaka",
+    "openseek-7-108979d016794d3db114313885746e8c": "yokel's tale",
+    "openseek-7-043888c8bb324ebdb36a2f062c53992a": "alfred nobel",
+    "openseek-7-8c8f93d013a7440c88fe3d6c55eba37e": "clouds",
+    "openseek-7-dea0bf59fcf94a9db17aeb8c589d45e7": "tallahassee, florida",
+    "openseek-7-6ccb3e4c16fd4b788200cd460b30c32b": "the steelers",
+    "openseek-7-518cc4c59a5547faa00bfa7e46f3d5ce": "65",
+    "openseek-7-d233ffae3e8344559e5c56ccd33459c9": "the blue whale",
+    "openseek-7-931a48a823684847b05139b1f8e0e9f7": "trawl",
+    "openseek-7-85a9b609c90e446cb3a8895d91fcd482": "east of eden",
+    "openseek-7-84d3c262f63a4b1eba5b56650c5f7a2d": "sour patch",
+    "openseek-7-bbc22d98192a44f199ab264e87b78a08": "prime",
+    "openseek-7-ca2b29d5ef734a0a8343f097be7c370b": "tides",
+    "openseek-7-907e444dbefc47c2807fb5b5faea31c3": "blotter",
+    "openseek-7-c6963981336e4b60bff09bddf93cbcb3": "southern",
+    "openseek-7-d8de959c49ba4b878a459acf2b6384f6": "thumbelina",
+    "openseek-7-37cfef79c88e4f5aa85e6ca450c1135d": "troy",
+    "openseek-7-6ef8218d8fb44635bddffb12c97e8eb6": "hydrogen cyanide",
+    "openseek-7-c65b106c953347139509fe8757634e3b": "mazda",
+    "openseek-7-be338fb048c548779c71d50b42f45fbe": "seine",
+    "openseek-7-8e7a74899f184e5c99a2852921e233e4": "lafayette",
+    "openseek-7-06870643d8c74e1eb997ebdf9f011af6": "pearl",
+    "openseek-7-402cd006a9114543872844f36bcc77f9": "a cape",
+    "openseek-7-260d7659422b4314a2b56c7f7e76f198": "the divine comedy",
+    "openseek-7-457ca8b7ea1a4982ad9eb58131283ec4": "allen ginsberg",
+    "openseek-7-7e6b95bbd6364d548a29f90a8350887a": "bert lancaster, maryland",
+    "openseek-7-7b008e5830194028be34cd7932bed608": "venice",
+    "openseek-7-f94c0dba9ce64326aa2e8777ffdececa": "over the rainbow",
+    "openseek-7-456ad480d08e4c0a92f131f4ea4bc03d": "the debt ceiling",
+    "openseek-7-58159160612b4d2aaf1cf8ed274e1f01": "light",
+    "openseek-7-8c8045a24881482297e1293159d57bb6": "a four-time loser",
+    "openseek-7-149e1e203d0e4e8b82c42af422cc35e5": "piazza san marco",
+    "openseek-7-c6c0e5f7fc4746aaac8f9f9aacb4f81e": "american robin",
+    "openseek-7-116a78deff8e4d1c8c0e30f6aa3bd4f3": "sly",
+    "openseek-7-d93bdc05fdf2462a8df688e14c4930f0": "eisenhower",
+    "openseek-7-35c165cc8f0248ddb72598341965f145": "noah",
+    "openseek-7-ba2746515eab4307bcd4777fc377952d": "oz truck",
+    "openseek-7-93218961a7a04c369ecdcf5dcc3218df": "yale",
+    "openseek-7-20d48f17c1344988bb83a881b1273449": "volga",
+    "openseek-7-1e922f9c49c64659ba017e647bffaeda": "nisei",
+    "openseek-7-f711eb231eb44c4fa88aae1b8eafe131": "hope",
+    "openseek-7-139584e255a748099fecee43fa1ecade": "michael crichton",
+    "openseek-7-100043ce00124a1288d18a163e865f87": "doberman",
+    "openseek-7-d36c74e4734242f89517fefed749ebe4": "whale shark",
+    "openseek-7-0e0c10fb30c546bdbb2c5bd8a06530a6": "lake victoria",
+    "openseek-7-cc2976f941ff4ad487a2280e1c8ec153": "lutheran",
+    "openseek-7-7f309d33cf7549b3a2572275e1433b32": "crystal light",
+    "openseek-7-9b3be22fc6244dbcb07792bcb917689f": "frank sinatra",
+    "openseek-7-2d91ef1534e54e72b8f469a7f90c2eec": "jefferson davis",
+    "openseek-7-4e6bd2f7b71b4d63b877c7d03af512bd": "polish",
+    "openseek-7-1ceb46647ff443eb86bf56587e33557b": "zip",
+    "openseek-7-b8f3ae4522404e848c6a31314ceaf1d7": "bronze",
+    "openseek-7-709a57c686244fe98161d83f7bb47820": "jan vermeer",
+    "openseek-7-4e9497ccb6e44294af9316a5397c0e05": "rod serling",
+    "openseek-7-9293c30c5cf947fea32a6ada504e6672": "knoxville",
+    "openseek-7-3b4d5046bbc74298b0f07021d3043d08": "thor"
+  },
+  "candidates": {
+    "openseek-7-40321310a4f74e7385ba79006aefe5d4": [
+      "edward the confessor",
+      "ethelred the unready",
+      "ethelred"
+    ],
+    "openseek-7-0d5a66c91f4f4f5bbfddeac53fc45c47": [
+      "llama"
+    ],
+    "openseek-7-f25862c77dbe4b418ec24e70805969c1": [
+      "halleck",
+      "the burnside"
+    ],
+    "openseek-7-b77714c5d3a94a7a95ce011379eda631": [
+      "curl",
+      "fray",
+      "fraying"
+    ],
+    "openseek-7-7db850f1009d4863a015e8818aaa8fa1": [
+      "shaka",
+      "cetshwayo"
+    ],
+    "openseek-7-108979d016794d3db114313885746e8c": [
+      "yokel's tale",
+      "do this",
+      "tell you the story of the old man and the sea",
+      "listen to the local yokel"
+    ],
+    "openseek-7-043888c8bb324ebdb36a2f062c53992a": [
+      "alfred nobel",
+      "nobel"
+    ],
+    "openseek-7-8c8f93d013a7440c88fe3d6c55eba37e": [
+      "clouds"
+    ],
+    "openseek-7-dea0bf59fcf94a9db17aeb8c589d45e7": [
+      "tallahassee, florida"
+    ],
+    "openseek-7-6ccb3e4c16fd4b788200cd460b30c32b": [
+      "the steelers",
+      "dallas cowboys",
+      "new england patriots"
+    ],
+    "openseek-7-518cc4c59a5547faa00bfa7e46f3d5ce": [
+      "65",
+      "65 and over"
+    ],
+    "openseek-7-d233ffae3e8344559e5c56ccd33459c9": [
+      "the blue whale",
+      "blue whale",
+      "a whale"
+    ],
+    "openseek-7-931a48a823684847b05139b1f8e0e9f7": [
+      "trawl"
+    ],
+    "openseek-7-85a9b609c90e446cb3a8895d91fcd482": [
+      "east of eden"
+    ],
+    "openseek-7-84d3c262f63a4b1eba5b56650c5f7a2d": [
+      "sour patch",
+      "sugar plums",
+      "red hots",
+      "candy corn"
+    ],
+    "openseek-7-bbc22d98192a44f199ab264e87b78a08": [
+      "prime"
+    ],
+    "openseek-7-ca2b29d5ef734a0a8343f097be7c370b": [
+      "tides"
+    ],
+    "openseek-7-907e444dbefc47c2807fb5b5faea31c3": [
+      "blotter",
+      "arrest"
+    ],
+    "openseek-7-c6963981336e4b60bff09bddf93cbcb3": [
+      "southern"
+    ],
+    "openseek-7-d8de959c49ba4b878a459acf2b6384f6": [
+      "penny",
+      "thumbelina",
+      "a dwarf"
+    ],
+    "openseek-7-37cfef79c88e4f5aa85e6ca450c1135d": [
+      "troy"
+    ],
+    "openseek-7-6ef8218d8fb44635bddffb12c97e8eb6": [
+      "hydrogen cyanide"
+    ],
+    "openseek-7-c65b106c953347139509fe8757634e3b": [
+      "mazda",
+      "remote keyless entry"
+    ],
+    "openseek-7-be338fb048c548779c71d50b42f45fbe": [
+      "seine",
+      "the seine",
+      "loire"
+    ],
+    "openseek-7-8e7a74899f184e5c99a2852921e233e4": [
+      "lafayette",
+      "friedrich von steuben"
+    ],
+    "openseek-7-06870643d8c74e1eb997ebdf9f011af6": [
+      "a sapphire",
+      "pearl",
+      "pearls"
+    ],
+    "openseek-7-402cd006a9114543872844f36bcc77f9": [
+      "a cape",
+      "a hat"
+    ],
+    "openseek-7-260d7659422b4314a2b56c7f7e76f198": [
+      "divine comedy",
+      "the divine comedy"
+    ],
+    "openseek-7-457ca8b7ea1a4982ad9eb58131283ec4": [
+      "allen ginsberg"
+    ],
+    "openseek-7-7e6b95bbd6364d548a29f90a8350887a": [
+      "bert lancaster, maryland"
+    ],
+    "openseek-7-7b008e5830194028be34cd7932bed608": [
+      "venice"
+    ],
+    "openseek-7-f94c0dba9ce64326aa2e8777ffdececa": [
+      "over the rainbow",
+      "rainbow connection",
+      "we're after the same rainbow's end"
+    ],
+    "openseek-7-456ad480d08e4c0a92f131f4ea4bc03d": [
+      "the debt ceiling",
+      "a budget",
+      "the debt"
+    ],
+    "openseek-7-58159160612b4d2aaf1cf8ed274e1f01": [
+      "wave",
+      "light"
+    ],
+    "openseek-7-8c8045a24881482297e1293159d57bb6": [
+      "a four-time loser",
+      "brett favre"
+    ],
+    "openseek-7-149e1e203d0e4e8b82c42af422cc35e5": [
+      "piazza san marco"
+    ],
+    "openseek-7-c6c0e5f7fc4746aaac8f9f9aacb4f81e": [
+      "american robin",
+      "osprey",
+      "great northern diver"
+    ],
+    "openseek-7-116a78deff8e4d1c8c0e30f6aa3bd4f3": [
+      "sly"
+    ],
+    "openseek-7-d93bdc05fdf2462a8df688e14c4930f0": [
+      "eisenhower",
+      "warren g. harding"
+    ],
+    "openseek-7-35c165cc8f0248ddb72598341965f145": [
+      "noah",
+      "a crown"
+    ],
+    "openseek-7-ba2746515eab4307bcd4777fc377952d": [
+      "oz truck"
+    ],
+    "openseek-7-93218961a7a04c369ecdcf5dcc3218df": [
+      "yale",
+      "martini",
+      "the yale",
+      "the whig",
+      "the brewster"
+    ],
+    "openseek-7-20d48f17c1344988bb83a881b1273449": [
+      "volga"
+    ],
+    "openseek-7-1e922f9c49c64659ba017e647bffaeda": [
+      "nisei"
+    ],
+    "openseek-7-f711eb231eb44c4fa88aae1b8eafe131": [
+      "day",
+      "hope",
+      "the day"
+    ],
+    "openseek-7-139584e255a748099fecee43fa1ecade": [
+      "michael crichton"
+    ],
+    "openseek-7-100043ce00124a1288d18a163e865f87": [
+      "doberman",
+      "fire dogs",
+      "dalmatian"
+    ],
+    "openseek-7-d36c74e4734242f89517fefed749ebe4": [
+      "whale shark",
+      "oviparous",
+      "the great white shark"
+    ],
+    "openseek-7-0e0c10fb30c546bdbb2c5bd8a06530a6": [
+      "lake victoria",
+      "victoria"
+    ],
+    "openseek-7-cc2976f941ff4ad487a2280e1c8ec153": [
+      "lutheran"
+    ],
+    "openseek-7-7f309d33cf7549b3a2572275e1433b32": [
+      "crystal light"
+    ],
+    "openseek-7-9b3be22fc6244dbcb07792bcb917689f": [
+      "frank sinatra"
+    ],
+    "openseek-7-2d91ef1534e54e72b8f469a7f90c2eec": [
+      "jefferson davis"
+    ],
+    "openseek-7-4e6bd2f7b71b4d63b877c7d03af512bd": [
+      "polish",
+      "russian"
+    ],
+    "openseek-7-1ceb46647ff443eb86bf56587e33557b": [
+      "zip",
+      "zipper",
+      "program"
+    ],
+    "openseek-7-b8f3ae4522404e848c6a31314ceaf1d7": [
+      "copper",
+      "bronze"
+    ],
+    "openseek-7-709a57c686244fe98161d83f7bb47820": [
+      "jan vermeer",
+      "rembrandt"
+    ],
+    "openseek-7-4e9497ccb6e44294af9316a5397c0e05": [
+      "rod serling",
+      "barnum"
+    ],
+    "openseek-7-9293c30c5cf947fea32a6ada504e6672": [
+      "knoxville",
+      "knox"
+    ],
+    "openseek-7-3b4d5046bbc74298b0f07021d3043d08": [
+      "thor"
+    ]
+  }
+}

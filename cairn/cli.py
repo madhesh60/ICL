@@ -338,7 +338,11 @@ def _open_journal(
     """
     path = task_dir / f"{split}.journal.jsonl"
     meta = task_dir / f"{split}.journal.meta.json"
-    payload = json.dumps({"config": asdict(run_cfg), "model": model}, sort_keys=True, default=str)
+    settings = asdict(run_cfg)
+    if not run_cfg.strategy.use_trivia_selection:
+        # Existing journals predate this opt-in task 7 policy.
+        settings["strategy"].pop("use_trivia_selection")
+    payload = json.dumps({"config": settings, "model": model}, sort_keys=True, default=str)
     fingerprint = hashlib.sha256(payload.encode()).hexdigest()[:16]
     if fresh:
         path.unlink(missing_ok=True)
